@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sentence Analysis</title>
+</head>
+<body>
+
+    <h1>Sentence Analysis</h1>
+    <p>Enter a sentence that ends with a full stop (.)</p>
+
+    <input type="text" id="sentence" placeholder="Type your sentence here">
+    <br><br>
+    <button onclick="analyzeSentence()">Analyze</button>
+
+    <h3>Results</h3>
+    <p id="length"></p>
+    <p id="words"></p>
+    <p id="vowels"></p>
+
+    <script>
+        function analyzeSentence() {
+            let sentence = document.getElementById("sentence").value;
+
+            // Counters
+            let length = 0;
+            let words = 1;
+            let vowels = 0;
+
+            let i = 0;
+            let ch;
+
+            // Read character by character until '.'
+            do {
+                ch = sentence[i];
+                length++;
+
+                if (ch === " ") {
+                    words++;
+                }
+
+                if ("aeiouAEIOU".includes(ch)) {
+                    vowels++;
+                }
+
+                i++;
+            } while (ch !== ".");
+
+            // Display results
+            document.getElementById("length").innerText =
+                "Length of sentence: " + length;
+
+            document.getElementById("words").innerText =
+                "Number of words: " + words;
+
+            document.getElementById("vowels").innerText =
+                "Number of vowels: " + vowels;
+        }
+    </script>
+
+</body>
+</html>
